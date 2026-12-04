@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: academie-api
+  profiles:
+    active: dev
+  jpa:
+    open-in-view: false
+
+server:
+  port: 8080
+app:
+  academie:
+    nom: Supdeco Academie API
+    annee-universitaire: 2026-2027
+  security:
+    jwt:
+      expiration: 1h
+      secret: ${JWT_SECRET}
+
+management:
+  endpoints:
+    web:
+      cors:
+        allowed-origins: http://localhost:5173
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+      probes:
+        enabled: true

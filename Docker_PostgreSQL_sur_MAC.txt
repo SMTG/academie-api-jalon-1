@@ -1,0 +1,5 @@
+docker run --rm -p 8080:8080 \
+  -e SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5432/academie \
+  -e SPRING_DATASOURCE_USERNAME=academie -e SPRING_DATASOURCE_PASSWORD=academie \
+  -e JWT_SECRET=$(openssl rand -base64 32) \
+  --name academie-api academie-api:1.0

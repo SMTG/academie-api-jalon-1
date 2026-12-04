@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/academie
+    username: academie
+    password: ${DB_PASSWORD:academie}
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+app:
+  demo-data:
+    enabled: true # jeu de données de démonstration (dev uniquement)
+  security:
+    jwt:
+      secret: ${JWT_SECRET:uwjYZfIt3AliLeJv996d/bqtAjyA5x0mxgMG8gPpLM8=}
+    cors:
+      allowed-origins: http://localhost:5173
+
+
+logging:
+  level:
+    sn.supdeco: DEBUG
